@@ -1,0 +1,31 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ref}{HTML}{004D73}
+\definecolor{other}{HTML}{C04B17}
+\tikzset{finecurve/.style={ref,line width=.75bp},scaled/.style={other,line width=.75bp,dash pattern=on 3.7bp off 2.0bp}}
+\input{labels.tex}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9bp}{10bp}\selectfont]
+\path[use as bounding box] (0,0) rectangle (170,72);
+\foreach \x/\m/\nm/\cs/\rs in {13/S2/{\textit{(a)} One-flank control}/\ControlCos/\ControlLeft,95/CA/{\textit{(b)} CAWS-IBM}/\MethodCos/\MethodLeft}{
+\node[anchor=west,inner sep=0pt] at (\x,69){\textbf{\nm}};
+\node[anchor=east,inner sep=0pt] at (\x+72,69){$\cos\phi = \cs$};
+\begin{axis}[at={(\x mm,18mm)},anchor=south west,scale only axis,width=72mm,height=47mm,
+xmin=1,xmax=3.5,ymin=-5,ymax=5,axis line style={black,line width=.55bp},tick style={black,line width=.5bp},tick align=inside,
+major tick length=1.35mm,minor tick length=.75mm,minor x tick num=4,minor y tick num=1,
+xtick={1,1.5,2,2.5,3,3.5},ytick={-4,-2,0,2,4},xlabel={Time, $t$},xlabel style={at={(axis description cs:.5,-.16)},anchor=center},tick label style={font=\fontsize{8bp}{9bp}\selectfont},clip=true]
+\draw[black!35,line width=.35bp] (axis cs:1,0)--(axis cs:3.5,0);
+\addplot[finecurve] table[x=time,y=fine] {\m.dat};
+\addplot[scaled] table[x=time,y=coarse_quarter] {\m.dat};
+\node[anchor=south east,inner sep=0pt] at (axis description cs:.96,.06) {\fontsize{8bp}{9bp}\selectfont $\rs\%$ remaining};
+\end{axis}
+}
+\node[rotate=90] at (2.7,41.5){Normal force error $\ (10^{-5} J_{\mathrm{rms}})$};
+\draw[finecurve] (40,3.8)--(50,3.8);
+\node[anchor=west,inner sep=0pt] at (52,3.8) {Fine grid, $e_{640}(t)$};
+\draw[scaled] (88,3.8)--(98,3.8);
+\node[anchor=west,inner sep=0pt] at (100,3.8) {Coarse grid, $e_{320}(t)/4$};
+\end{tikzpicture}
+\end{document}
